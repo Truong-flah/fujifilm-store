@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Chạy Fuji Atelier Server (Python :5500)",
+      "type": "shell",
+      "command": "C:/Users/TRUONG/AppData/Local/Python/bin/python.exe -u -m http.server 5500",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": [
+          {
+            "regexp": "^__never_match__$",
+            "file": 1,
+            "location": 2,
+            "message": 3
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*http\\.server.*|.*",
+          "endsPattern": "Serving HTTP on .* port 5500"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

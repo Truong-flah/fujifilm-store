@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUJI ATELIER — Cửa hàng Máy ảnh Fujifilm, Ống kính XF &amp; Túi đựng Chính hãng</title>
+  <meta name="description" content="Không gian trưng bày và bán lẻ máy ảnh Fujifilm X-Series, GFX Medium Format, ống kính Fujinon XF/GF, túi da đựng máy ảnh và phụ kiện nhiếp ảnh thủ công tại Việt Nam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- GSAP 3.13 + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Thông báo cửa hàng">
+    <div class="container announcement-inner">
+      <p>
+        <span class="dot-live" aria-hidden="true"></span>
+        Miễn phí giao hàng toàn quốc đơn từ <strong>3.000.000₫</strong> · Bảo hành chính hãng <strong>24 tháng</strong> · Trả góp <strong>0% lãi suất</strong>
+      </p>
+      <a href="#showroom" class="announcement-link">Đặt lịch cầm thử tại Showroom</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="FUJI ATELIER - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="2.5" y="7" width="27" height="19" rx="3" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="16" cy="16.5" r="5.5" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="16" cy="16.5" r="1.8" fill="var(--color-accent)" />
+            <path d="M9 7l1.8-2.8h6.4L19 7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="25" cy="11.2" r="1.2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">FUJI ATELIER</span>
+          <span class="brand-sub">Sài Gòn · Hà Nội</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <a href="#catalog" data-nav-category="may-anh">Máy ảnh</a>
+        <a href="#catalog" data-nav-category="ong-kinh">Ống kính</a>
+        <a href="#catalog" data-nav-category="tui-phu-kien">Túi &amp; Phụ kiện</a>
+        <a href="#film-sim">Mô phỏng Film</a>
+        <a href="#lens-showcase">Triển lãm XF</a>
+        <a href="#showroom">Showroom</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-jump-btn" aria-label="Tìm kiếm sản phẩm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+
+        <button type="button" class="cart-trigger" id="cart-open-btn" aria-label="Mở giỏ hàng" aria-controls="cart-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 8Z" />
+            <path d="M9 8V6a3 3 0 1 1 6 0v2" />
+          </svg>
+          <span class="cart-label">Giỏ hàng</span>
+          <span class="cart-count" id="cart-count" aria-live="polite" aria-atomic="true">0</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-controls="mobile-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobile-drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu di động" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="brand-name">FUJI ATELIER</span>
+      <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Đóng menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Danh mục di động">
+      <a href="#catalog" data-nav-category="all">Tất cả sản phẩm</a>
+      <a href="#catalog" data-nav-category="may-anh">Máy ảnh Fujifilm</a>
+      <a href="#catalog" data-nav-category="ong-kinh">Ống kính XF &amp; GF</a>
+      <a href="#catalog" data-nav-category="tui-phu-kien">Túi đựng &amp; Phụ kiện</a>
+      <a href="#film-sim">Mô phỏng Film</a>
+      <a href="#lens-showcase">Triển lãm Ống kính</a>
+      <a href="#journal">Cẩm nang &amp; Hỏi đáp</a>
+      <a href="#showroom">Hệ thống Showroom</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <p class="mono-label">HOTLINE TƯ VẤN</p>
+      <p class="mobile-hotline">1900 6886</p>
+      <p class="mobile-hours">09:00 – 21:00 mỗi ngày</p>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- HERO SECTION (Darkroom Editorial) -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/images/hero-x100vi.jpg"
+          alt=""
+          class="hero-img"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow hero-stagger">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            ĐẠI LÝ ỦY QUYỀN FUJIFILM VIỆT NAM · 2026
+          </p>
+          <h1 id="hero-title" class="hero-title hero-stagger">
+            Chất màu <em>điện ảnh</em>,<br />
+            cơ khí bất biến.
+          </h1>
+          <p class="hero-subtitle hero-stagger">
+            Khám phá trọn bộ máy ảnh dòng X &amp; GFX, ống kính Fujinon quang học chuẩn mực và những mẫu túi da thủ công sinh ra để đồng hành cùng mọi hành trình sáng tác.
+          </p>
+          <div class="hero-actions hero-stagger">
+            <a href="#catalog" class="btn btn-brass magnetic-btn">
+              <span>Khám phá bộ sưu tập</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#film-sim" class="btn btn-glass">
+              Trải nghiệm màu Film
+            </a>
+          </div>
+
+          <dl class="hero-specs hero-stagger" aria-label="Thông số nổi bật">
+            <div>
+              <dt>Cảm biến</dt>
+              <dd class="mono">40.2 MP X-Trans</dd>
+            </div>
+            <div>
+              <dt>Chống rung IBIS</dt>
+              <dd class="mono">6.0 Stops</dd>
+            </div>
+            <div>
+              <dt>Giả lập Film</dt>
+              <dd class="mono">20 Chế độ</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-spotlight hero-stagger" aria-label="Sản phẩm tiêu điểm">
+          <p class="mono-label spotlight-tag">NỔI BẬT THÁNG NÀY</p>
+          <p class="spotlight-title">Fujifilm X100VI</p>
+          <p class="spotlight-desc">Bản Silver Editorial · Có sẵn 04 máy tại showroom TP.HCM</p>
+          <div class="spotlight-row">
+            <span class="mono spotlight-price">42.990.000₫</span>
+            <button type="button" class="link-arrow" data-quick-view="x100vi">
+              Xem chi tiết
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <a href="#pillars" class="scroll-cue" aria-label="Cuộn xuống khám phá thêm">
+        <span class="mono-label">CUỘN XUỐNG</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- TRUST & SERVICE PILLARS -->
+    <section class="pillars-bar" id="pillars" aria-label="Cam kết dịch vụ">
+      <div class="container pillars-grid">
+        <article class="pillar-item reveal-item">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3 4 6.5v5.5c0 4.9 3.4 8.2 8 9 4.6-.8 8-4.1 8-9V6.5L12 3Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <div>
+            <h2>Chính hãng 100%</h2>
+            <p>Tem điện tử Fujifilm Việt Nam, xuất hóa đơn VAT đầy đủ.</p>
+          </div>
+        </article>
+        <article class="pillar-item reveal-item">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+          <div>
+            <h2>Bảo hành 24 tháng</h2>
+            <p>Vệ sinh cảm biến và cân chỉnh ống kính định kỳ miễn phí.</p>
+          </div>
+        </article>
+        <article class="pillar-item reveal-item">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </span>
+          <div>
+            <h2>Thu cũ đổi mới</h2>
+            <p>Định giá minh bạch trong 15 phút, trợ giá nâng cấp đến 3 triệu.</p>
+          </div>
+        </article>
+        <article class="pillar-item reveal-item">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" />
+              <circle cx="7.5" cy="17.5" r="1.5" />
+              <circle cx="17.5" cy="17.5" r="1.5" />
+            </svg>
+          </span>
+          <div>
+            <h2>Giao nhanh 2 giờ</h2>
+            <p>Nội thành TP.HCM &amp; Hà Nội, đồng kiểm trước khi thanh toán.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CURATED CATEGORY BENTO -->
+    <section class="section categories-section" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div>
+            <p class="mono-label section-kicker">01 / HỆ SINH THÁI</p>
+            <h2 id="categories-heading" class="section-title">Chọn trọn bộ tác nghiệp</h2>
+          </div>
+          <p class="section-lead">Từ thân máy rangefinder gọn nhẹ đến ống kính prime khẩu lớn và túi da đồng hành hàng ngày.</p>
+        </div>
+
+        <div class="bento-grid">
+          <button type="button" class="bento-card bento-large reveal-item" data-jump-category="may-anh">
+            <img src="assets/images/camera-xt5.jpg" alt="Máy ảnh Fujifilm dòng X và GFX" loading="lazy" width="800" height="600" />
+            <div class="bento-overlay">
+              <span class="mono-label">06 DÒNG MÁY</span>
+              <h3>Máy ảnh X-Series &amp; GFX</h3>
+              <p>Cảm biến X-Trans CMOS 5 HR, vòng xoay cơ học đặc trưng.</p>
+              <span class="bento-cta">Xem tất cả máy ảnh →</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card reveal-item" data-jump-category="ong-kinh">
+            <img src="assets/images/lens-56mm.jpg" alt="Ống kính Fujinon XF prime khẩu lớn" loading="lazy" width="800" height="600" />
+            <div class="bento-overlay bento-overlay-dark">
+              <span class="mono-label">06 ỐNG KÍNH</span>
+              <h3>Ống kính Fujinon XF</h3>
+              <p>Độ nét quang học vượt trội, bokeh mượt mà từ F1.2.</p>
+              <span class="bento-cta">Khám phá ống kính →</span>
+            </div>
+          </button>
+
+          <button type="button" class="bento-card reveal-item" data-jump-category="tui-phu-kien">
+            <img src="assets/images/bag-leather-sling.jpg" alt="Túi da đựng máy ảnh thủ công và dây đeo" loading="lazy" width="800" height="600" />
+            <div class="bento-overlay">
+              <span class="mono-label">06 PHỤ KIỆN</span>
+              <h3>Túi đựng &amp; Phụ kiện</h3>
+              <p>Túi da bò, vải sáp chống nước, dây đeo Kyoto &amp; filter.</p>
+              <span class="bento-cta">Chọn túi &amp; phụ kiện →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT CATALOG SECTION -->
+    <section class="section catalog-section" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div>
+            <p class="mono-label section-kicker">02 / CỬA HÀNG TRỰC TUYẾN</p>
+            <h2 id="catalog-heading" class="section-title">Danh mục sản phẩm</h2>
+          </div>
+          <p class="catalog-counter mono" id="catalog-count" aria-live="polite">Hiển thị 18 sản phẩm</p>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="catalog-toolbar" role="region" aria-label="Bộ lọc sản phẩm">
+          <div class="filter-tabs" role="tablist" aria-label="Lọc theo danh mục">
+            <button type="button" role="tab" class="filter-tab is-active" aria-selected="true" data-category="all">
+              Tất cả <span class="tab-badge">18</span>
+            </button>
+            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-category="may-anh">
+              Máy ảnh <span class="tab-badge">6</span>
+            </button>
+            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-category="ong-kinh">
+              Ống kính <span class="tab-badge">6</span>
+            </button>
+            <button type="button" role="tab" class="filter-tab" aria-selected="false" data-category="tui-phu-kien">
+              Túi &amp; Phụ kiện <span class="tab-badge">6</span>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <label for="catalog-search" class="sr-only">Tìm máy ảnh, ống kính hoặc túi đựng</label>
+              <input type="search" id="catalog-search" placeholder="Tìm X100VI, 35mm F1.4, túi da..." autocomplete="off" />
+            </div>
+
+            <div class="sort-field">
+              <label for="catalog-sort" class="sr-only">Sắp xếp sản phẩm</label>
+              <select id="catalog-sort">
+                <option value="featured">Sắp xếp: Nổi bật</option>
+                <option value="price-asc">Giá: Thấp đến Cao</option>
+                <option value="price-desc">Giá: Cao đến Thấp</option>
+                <option value="name-asc">Tên: A → Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid" role="list">
+          <!-- Rendered by js/app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="catalog-empty" role="status" hidden>
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5M8.5 11h5" />
+          </svg>
+          <h3>Không tìm thấy sản phẩm phù hợp</h3>
+          <p>Thử từ khóa khác như “X-T5”, “XF 56mm”, “túi da” hoặc đặt lại bộ lọc.</p>
+          <button type="button" class="btn btn-dark" id="reset-filters-btn">Xem lại toàn bộ 18 sản phẩm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FILM SIMULATION DIAL (Signature Experience) -->
+    <section class="section film-sim-section" id="film-sim" aria-labelledby="film-sim-heading">
+      <div class="container">
+        <div class="film-sim-layout">
+          <div class="film-sim-info reveal-item">
+            <p class="mono-label section-kicker-dark">03 / KHOA HỌC MÀU SẮC</p>
+            <h2 id="film-sim-heading" class="section-title-dark">
+              90 năm di sản<br /><em>Mô phỏng Film</em>
+            </h2>
+            <p class="film-sim-desc">
+              Chạm để xoay vòng giả lập film và cảm nhận trực tiếp cách màu sắc, độ tương phản và hạt grain Fujifilm kể lại cùng một khoảnh khắc đường phố lúc chạng vạng.
+            </p>
+
+            <div class="sim-controls" role="tablist" aria-label="Chọn chế độ mô phỏng Film">
+              <!-- Rendered by js/app.js -->
+            </div>
+
+            <div class="sim-recipe" aria-live="polite">
+              <div class="sim-recipe-head">
+                <span class="mono-label">CÔNG THỨC MÀU ĐỀ XUẤT</span>
+                <span class="sim-tag mono" id="sim-code">STD / 01</span>
+              </div>
+              <p class="sim-recipe-desc" id="sim-description">Cân bằng tự nhiên, trung thực màu da và bầu trời — hoàn hảo cho chụp hằng ngày.</p>
+              <dl class="sim-recipe-stats" id="sim-stats">
+                <div><dt>Contrast</dt><dd class="mono" id="sim-contrast">0</dd></div>
+                <div><dt>Saturation</dt><dd class="mono" id="sim-sat">0</dd></div>
+                <div><dt>Grain</dt><dd class="mono" id="sim-grain">Off</dd></div>
+                <div><dt>WB Shift</dt><dd class="mono" id="sim-wb">Auto</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="film-viewer reveal-item">
+            <div class="film-frame">
+              <img
+                src="assets/images/bag-leather-sling.jpg"
+                alt="Ảnh studio minh họa chế độ mô phỏng Film Fujifilm trên chất liệu da bò, đồng thau và nền đá ấm"
+                class="film-sample-img"
+                id="film-sample-img"
+                width="1280"
+                height="960"
+              />
+              <div class="film-grain-overlay" id="film-grain-overlay" aria-hidden="true"></div>
+              <div class="film-hud" aria-hidden="true">
+                <span class="mono" id="film-hud-mode">PROVIA / STD</span>
+                <span class="mono">XF 23mm F1.4 · 1/125s · F2.0 · ISO 800</span>
+              </div>
+            </div>
+            <div class="film-viewer-caption">
+              <div class="sample-switch" role="group" aria-label="Đổi ảnh mẫu kiểm thử màu">
+                <button type="button" class="sample-pill is-active" data-sample="assets/images/bag-leather-sling.jpg" data-label="Da &amp; Đồng">Da &amp; Đồng</button>
+                <button type="button" class="sample-pill" data-sample="assets/images/hero-x100vi.jpg" data-label="X100VI Dark">X100VI Dark</button>
+                <button type="button" class="sample-pill" data-sample="assets/images/lens-56mm.jpg" data-label="Thấu kính 56mm">Thấu kính 56mm</button>
+              </div>
+              <span>Mô phỏng trực quan bằng bộ lọc quang học CSS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL SCROLL LENS SHOWCASE (GSAP containerAnimation) -->
+    <section class="lens-showcase" id="lens-showcase" aria-labelledby="lens-showcase-heading">
+      <div class="lens-showcase-pin">
+        <div class="container lens-showcase-header">
+          <div>
+            <p class="mono-label section-kicker">04 / QUANG HỌC FUJINON</p>
+            <h2 id="lens-showcase-heading" class="section-title">Kỹ nghệ thấu kính</h2>
+          </div>
+          <p class="lens-scroll-hint mono-label">CUỘN DỌC ĐỂ DUYỆT NGANG →</p>
+        </div>
+
+        <div class="lens-track" id="lens-track">
+          <article class="lens-slide">
+            <div class="lens-slide-media">
+              <img src="assets/images/lens-35mm.jpg" alt="Fujinon XF 35mm F1.4 R" loading="lazy" width="800" height="600" />
+            </div>
+            <div class="lens-slide-body">
+              <span class="mono slide-index">01 / HUYỀN THOẠI</span>
+              <h3>XF 35mm F1.4 R</h3>
+              <p>Tiêu cự tương đương 53mm trên full-frame. Chất ảnh “3D pop” mềm mại và khẩu độ F1.4 tạo bokeh mượt khó nhầm lẫn.</p>
+              <div class="slide-meta">
+                <span class="mono">187g · Ø52mm · 8 thấu kính</span>
+                <button type="button" class="link-arrow" data-quick-view="xf-35mm-f14">Xem giá 13.990.000₫ →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="lens-slide lens-slide-dark">
+            <div class="lens-slide-media">
+              <img src="assets/images/lens-56mm.jpg" alt="Fujinon XF 56mm F1.2 R WR" loading="lazy" width="800" height="600" />
+            </div>
+            <div class="lens-slide-body">
+              <span class="mono slide-index">02 / CHÂN DUNG</span>
+              <h3>XF 56mm F1.2 R WR</h3>
+              <p>11 lá khẩu tròn thế hệ mới mang lại hậu cảnh mịn màng và độ sắc nét xuất sắc ngay tại khẩu F1.2.</p>
+              <div class="slide-meta">
+                <span class="mono">445g · Ø67mm · Chống thời tiết</span>
+                <button type="button" class="link-arrow" data-quick-view="xf-56mm-f12">Xem giá 23.490.000₫ →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="lens-slide">
+            <div class="lens-slide-media">
+              <img src="assets/images/lens-zoom.jpg" alt="Fujinon XF 16-55mm F2.8 R LM WR II" loading="lazy" width="800" height="600" />
+            </div>
+            <div class="lens-slide-body">
+              <span class="mono slide-index">03 / ĐA DỤNG PRO</span>
+              <h3>XF 16-55mm F2.8 WR II</h3>
+              <p>Ống kính zoom chuẩn mực giảm 37% trọng lượng thế hệ II, motor tuyến tính lấy nét tức thì cho cả ảnh và video.</p>
+              <div class="slide-meta">
+                <span class="mono">410g · Ø72mm · Kháng bụi/nước</span>
+                <button type="button" class="link-arrow" data-quick-view="xf-16-55mm">Xem giá 28.990.000₫ →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="lens-slide lens-slide-warm">
+            <div class="lens-slide-media">
+              <img src="assets/images/bag-canvas-messenger.jpg" alt="Túi vải sáp Canvas Messenger 10L" loading="lazy" width="800" height="600" />
+            </div>
+            <div class="lens-slide-body">
+              <span class="mono slide-index">04 / BẢO VỆ</span>
+              <h3>Canvas Messenger 10L</h3>
+              <p>Đựng vừa 1 body X-Series + 3 ống kính + laptop 13". Vải sáp chống thấm nhẹ, vách ngăn nhung tùy chỉnh.</p>
+              <div class="slide-meta">
+                <span class="mono">980g · Da bò thật · Chốt đồng</span>
+                <button type="button" class="link-arrow" data-quick-view="bag-canvas-10l">Xem giá 3.290.000₫ →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNAL / CARE & FAQ SECTION -->
+    <section class="section journal-section" id="journal" aria-labelledby="journal-heading">
+      <div class="container journal-layout">
+        <div class="journal-intro reveal-item">
+          <p class="mono-label section-kicker">05 / CẨM NANG CHỌN MUA</p>
+          <h2 id="journal-heading" class="section-title">Giải đáp trước khi xuống máy</h2>
+          <p class="section-lead">Đội ngũ tư vấn là những nhiếp ảnh gia sử dụng Fujifilm hàng ngày — sẵn sàng đồng hành từ chiếc máy đầu tiên đến nâng cấp GFX.</p>
+
+          <div class="atelier-stat-card">
+            <div class="stat-block">
+              <span class="stat-num mono" data-counter="4800" data-suffix="+">4.800+</span>
+              <span class="stat-lbl">Máy &amp; ống kính bàn giao</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-num mono" data-counter="4.9" data-decimals="1" data-suffix="/5">4.9/5</span>
+              <span class="stat-lbl">Đánh giá từ cộng đồng</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list reveal-item" role="region" aria-label="Câu hỏi thường gặp">
+          <details class="faq-item" open>
+            <summary>Mới chơi Fujifilm nên chọn combo máy và ống kính nào?</summary>
+            <div class="faq-body">
+              <p>Với nhu cầu du lịch, đời thường và chụp film color đẹp ngay không cần chỉnh sửa, combo <strong>X-T50 hoặc X-S20 + XF 23mm F2 R WR</strong> (hoặc XF 27mm F2.8 pancake) rất gọn nhẹ và linh hoạt. Nếu thích chụp chân dung xóa phông, bạn có thể bổ sung <strong>XF 35mm F1.4 R</strong> hoặc <strong>XF 56mm F1.2 R WR</strong>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Túi đựng máy ảnh tại Fuji Atelier có chống sốc và chống mưa không?</summary>
+            <div class="faq-body">
+              <p>Tất cả mẫu túi da Artisan, Canvas Messenger và Everyday Pack đều được trang bị mút EVA mật độ cao chống va đập, vách ngăn Velcro tùy biến và lớp phủ chống nước trượt giọt — phù hợp mang theo cả ngày tại Sài Gòn hay Đà Lạt.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Chính sách bảo hành &amp; thu cũ đổi mới hoạt động như thế nào?</summary>
+            <div class="faq-body">
+              <p>Thân máy và ống kính mới được bảo hành chính hãng <strong>24 tháng tại Fujifilm Việt Nam</strong>. Khi nâng cấp, mang máy cũ tới showroom để kiểm tra ngoại hình, số shot và nhận báo giá trực tiếp trong 15 phút.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Tôi có thể đặt giữ hàng và cầm thử trực tiếp trước khi mua không?</summary>
+            <div class="faq-body">
+              <p>Hoàn toàn được. Bạn chỉ cần đặt lịch ở mục Showroom bên dưới hoặc gọi <strong>1900 6886</strong>, chúng tôi sẽ chuẩn bị sẵn thân máy, ống kính và thẻ nhớ test để bạn trải nghiệm thực tế ngay tại quầy cà phê nhiếp ảnh.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWROOM & APPOINTMENT CTA -->
+    <section class="section showroom-section" id="showroom" aria-labelledby="showroom-heading">
+      <div class="container showroom-grid">
+        <div class="showroom-info reveal-item">
+          <p class="mono-label section-kicker-dark">06 / GHÉ THĂM KHÔNG GIAN</p>
+          <h2 id="showroom-heading" class="section-title-dark">Trải nghiệm cầm máy thực tế tại Showroom</h2>
+          <p class="showroom-lead">Ghé hai không gian trưng bày yên tĩnh của Fuji Atelier để cầm thử đầy đủ dòng X, GFX, toàn bộ ống kính prime XF và thử túi đeo trực tiếp.</p>
+
+          <div class="showroom-addresses">
+            <article class="address-card">
+              <span class="mono-label">TP. HỒ CHÍ MINH</span>
+              <h3>Flagship Quận 1</h3>
+              <p>142 Pasteur, Phường Bến Nghé, Quận 1</p>
+              <p class="mono address-meta">09:00 – 21:00 · 028 3822 6886</p>
+            </article>
+            <article class="address-card">
+              <span class="mono-label">HÀ NỘI</span>
+              <h3>Studio Hoàn Kiếm</h3>
+              <p>38 Tràng Thi, Phường Hàng Bông, Hoàn Kiếm</p>
+              <p class="mono address-meta">09:00 – 21:00 · 024 3938 6886</p>
+            </article>
+          </div>
+        </div>
+
+        <form class="booking-card reveal-item" id="booking-form" novalidate>
+          <h3>Đặt lịch tư vấn &amp; cầm thử</h3>
+          <p class="booking-sub">Chuyên viên sẽ xác nhận trong vòng 30 phút giờ làm việc.</p>
+
+          <div class="form-group">
+            <label for="booking-name">Họ và tên <span aria-hidden="true">*</span></label>
+            <input type="text" id="booking-name" name="name" required placeholder="Nguyễn Minh Anh" />
+            <span class="field-error" id="booking-name-error" role="alert"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="booking-phone">Số điện thoại <span aria-hidden="true">*</span></label>
+              <input type="tel" id="booking-phone" name="phone" required placeholder="0901 234 567" />
+              <span class="field-error" id="booking-phone-error" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label for="booking-branch">Chi nhánh</label>
+              <select id="booking-branch" name="branch">
+                <option value="hcm">TP.HCM — 142 Pasteur</option>
+                <option value="hn">Hà Nội — 38 Tràng Thi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="booking-interest">Thiết bị muốn trải nghiệm</label>
+            <input type="text" id="booking-interest" name="interest" placeholder="Ví dụ: X-T5 + XF 35mm F1.4 + Túi da 6L" />
+          </div>
+
+          <button type="submit" class="btn btn-brass btn-full magnetic-btn">Gửi lịch hẹn cầm thử</button>
+          <p class="booking-success" id="booking-success" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name footer-logo">FUJI ATELIER</span>
+        <p>Cửa hàng chuyên biệt máy ảnh Fujifilm, ống kính Fujinon và phụ kiện nhiếp ảnh thủ công. Đề cao cảm xúc bấm máy và độ bền đi cùng năm tháng.</p>
+        <p class="mono footer-copy">© 2026 Fuji Atelier Vietnam. Bản quyền giao diện thiết kế riêng.</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Sản phẩm</h3>
+        <ul class="footer-links">
+          <li><a href="#catalog" data-nav-category="may-anh">Máy ảnh X-Series</a></li>
+          <li><a href="#catalog" data-nav-category="may-anh">Medium Format GFX</a></li>
+          <li><a href="#catalog" data-nav-category="ong-kinh">Ống kính Fujinon XF</a></li>
+          <li><a href="#catalog" data-nav-category="tui-phu-kien">Túi da &amp; Balo máy ảnh</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Hỗ trợ</h3>
+        <ul class="footer-links">
+          <li><a href="#journal">Chính sách bảo hành 24T</a></li>
+          <li><a href="#journal">Thu cũ đổi mới</a></li>
+          <li><a href="#showroom">Đặt lịch cầm thử</a></li>
+          <li><a href="#journal">Hướng dẫn trả góp 0%</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Liên hệ</h3>
+        <ul class="footer-links">
+          <li>Hotline: <strong class="mono">1900 6886</strong></li>
+          <li>Email: hello@fujiatelier.vn</li>
+          <li>TP.HCM: 142 Pasteur, Q.1</li>
+          <li>Hà Nội: 38 Tràng Thi, Hoàn Kiếm</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT QUICK-VIEW MODAL -->
+  <div class="modal-backdrop" id="product-modal-backdrop" hidden></div>
+  <div
+    class="product-modal"
+    id="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+    aria-hidden="true"
+    hidden
+  >
+    <button type="button" class="icon-btn modal-close" id="modal-close-btn" aria-label="Đóng chi tiết sản phẩm">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div id="product-modal-content"></div>
+  </div>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    aria-hidden="true"
+  >
+    <div class="cart-head">
+      <div>
+        <h2 id="cart-drawer-title">Giỏ hàng của bạn</h2>
+        <p class="mono cart-sub" id="cart-items-summary">0 sản phẩm</p>
+      </div>
+      <button type="button" class="icon-btn" id="cart-close-btn" aria-label="Đóng giỏ hàng">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-body" id="cart-body">
+      <!-- Rendered by js/app.js -->
+    </div>
+
+    <div class="cart-footer" id="cart-footer" hidden>
+      <div class="cart-shipping-bar">
+        <p id="shipping-message"></p>
+        <div class="shipping-track"><div class="shipping-fill" id="shipping-fill"></div></div>
+      </div>
+      <div class="cart-totals">
+        <span>Tạm tính</span>
+        <strong class="mono" id="cart-subtotal">0₫</strong>
+      </div>
+      <button type="button" class="btn btn-brass btn-full" id="open-checkout-btn">Tiến hành đặt hàng</button>
+      <p class="cart-note">Đồng kiểm trước khi thanh toán · Bảo hành chính hãng 24 tháng</p>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkout-backdrop" hidden></div>
+  <div
+    class="checkout-modal"
+    id="checkout-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="checkout-head">
+      <h2 id="checkout-title">Hoàn tất đơn hàng</h2>
+      <button type="button" class="icon-btn" id="checkout-close-btn" aria-label="Đóng cửa sổ đặt hàng">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="checkout-content">
+      <form id="checkout-form" novalidate>
+        <div class="checkout-summary-box" id="checkout-summary-box"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="co-name">Người nhận <span aria-hidden="true">*</span></label>
+            <input type="text" id="co-name" required placeholder="Họ và tên" />
+            <span class="field-error" id="co-name-error" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="co-phone">Số điện thoại <span aria-hidden="true">*</span></label>
+            <input type="tel" id="co-phone" required placeholder="09xx xxx xxx" />
+            <span class="field-error" id="co-phone-error" role="alert"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="co-address">Địa chỉ giao hàng <span aria-hidden="true">*</span></label>
+          <input type="text" id="co-address" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" />
+          <span class="field-error" id="co-address-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="co-payment">Phương thức thanh toán</label>
+          <select id="co-payment">
+            <option value="cod">Thanh toán khi nhận hàng (COD)</option>
+            <option value="bank">Chuyển khoản QR miễn phí</option>
+            <option value="installment">Trả góp 0% qua thẻ tín dụng</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-dark btn-full">Xác nhận đặt hàng</button>
+      </form>
+      <div class="checkout-success" id="checkout-success" hidden>
+        <div class="success-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5L20 7" />
+          </svg>
+        </div>
+        <h3>Đặt hàng thành công</h3>
+        <p id="checkout-order-code" class="mono"></p>
+        <p>Đội ngũ Fuji Atelier sẽ gọi xác nhận và hẹn lịch giao nhanh trong vòng 30 phút. (Đây là giao diện mô phỏng không trừ tiền thật.)</p>
+        <button type="button" class="btn btn-brass" id="checkout-done-btn">Quay lại cửa hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
